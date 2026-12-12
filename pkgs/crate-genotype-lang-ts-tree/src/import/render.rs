@@ -9,7 +9,12 @@ impl<'context> GtlRender<'context, TsRenderTypes> for TsImport {
         let reference = self.reference.render(state, context)?;
         let path = self.dependency.as_path().render(state, context)?;
 
-        Ok(format!(r#"import {reference} from "{path}";"#))
+        let keyword = if context.config.ext == TsImportExt::Genotype {
+            "import type"
+        } else {
+            "import"
+        };
+        Ok(format!(r#"{keyword} {reference} from "{path}";"#))
     }
 }
 

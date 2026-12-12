@@ -80,6 +80,45 @@ This will create a build a new project with a language guide demonstrating the G
 
 See the [Getting Started](https://genotype-lang.org/docs/getting-started/) guide for more details.
 
+### Share types directly between Rust and TypeScript
+
+Keep the schema as the source of truth. For example, put this in `schema/message.type`:
+
+```genotype
+Message: { text: string }
+```
+
+In Rust, add `genotype_macro` and `serde` (with the `derive` feature) as Cargo dependencies. The macro path is relative to the consuming crate's `Cargo.toml`, not the `.rs` file. Cargo tracks the schema and its local imports.
+
+```rust
+mod schema {
+    genotype_macro::import_types!("schema/message.type");
+}
+
+fn text(message: schema::Message) -> String {
+    message.text
+}
+```
+
+In TypeScript, install `typescript@7.1.1-rc` and `@genotype-lang/content-mapper` as dev dependencies. Register the mapper at the **top level** of `tsconfig.json`:
+
+```json
+{
+  "compilerOptions": { "strict": true, "noEmit": true },
+  "contentMappers": [{ "package": "@genotype-lang/content-mapper" }]
+}
+```
+
+```ts
+import type { Message } from "./schema/message.type";
+
+const message: Message = { text: "Hello" };
+```
+
+Run `tsc --runExternalCode` to allow the compiler to launch the mapper. In an editor, use the workspace TypeScript version and trust the workspace. `.type` imports are **type-only**: there is no JavaScript runtime loader. Neither integration needs `genotype.toml`, `gt build`, or generated `.rs`/`.d.ts` files.
+
+Direct imports use the default language targets, not the CLI's project or package configuration. Use relative paths between schemas; when importing from several schemas in TypeScript, at most one import can be a wildcard. For Rust schemas using runtime helpers, add the same dependencies as for the generated Rust types (such as `litty` or `genotype_runtime`).
+
 ## License
 
 [MIT © Sasha Koss](https://koss.nocorp.me/mit/)

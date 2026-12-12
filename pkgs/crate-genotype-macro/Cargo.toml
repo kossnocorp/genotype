@@ -1,0 +1,25 @@
+[package]
+name = "genotype_macro"
+version = "0.19.0"
+edition = "2024"
+description = "Import Genotype schemas directly into Rust modules"
+license = "MIT"
+repository = "https://github.com/kossnocorp/genotype"
+
+[lib]
+proc-macro = true
+
+[dependencies]
+genotype_backend = { version = "0.19.0", path = "../crate-genotype-backend" }
+genotype_project = { version = "0.19.0", path = "../crate-genotype-project" }
+genotype_project_core = { version = "0.19.0", path = "../crate-genotype-project-core" }
+genotype_lang_core_project = { version = "0.19.0", path = "../crate-genotype-lang-core-project" }
+genotype_lang_rs_project = { version = "0.19.0", path = "../crate-genotype-lang-rs-project" }
+futures = "0.3.31"
+miette = "7.6.0"
+proc-macro2 = "1"
+quote = "1"
+syn = { version = "2", features = ["full"] }
+
+[dev-dependencies]
+serde = { version = "1", features = ["derive"] }

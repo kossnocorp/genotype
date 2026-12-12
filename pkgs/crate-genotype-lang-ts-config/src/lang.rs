@@ -55,6 +55,9 @@ pub enum TsImportExt {
     Js,
     Ts,
     None,
+    /// Virtual TypeScript module over the original Genotype source (content mapper only).
+    #[serde(skip)]
+    Genotype,
 }
 
 pub type TsConfigLangTsconfig = toml::Table;
@@ -69,6 +72,7 @@ impl TsConfigLang {
             TsImportExt::Js => format!("{path}.js"),
             TsImportExt::Ts => format!("{path}.ts"),
             TsImportExt::None => path.to_string(),
+            TsImportExt::Genotype => format!("{path}.type"),
         }
     }
 
@@ -77,6 +81,7 @@ impl TsConfigLang {
             TsImportExt::Js => format!("{path}.js"),
             TsImportExt::Ts => format!("{path}.ts"),
             TsImportExt::None => path.to_string(),
+            TsImportExt::Genotype => format!("{path}.type"),
         }
     }
 }

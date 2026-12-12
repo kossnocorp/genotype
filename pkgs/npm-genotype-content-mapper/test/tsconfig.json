@@ -1,0 +1,5 @@
+{
+  "compilerOptions": { "strict": true, "verbatimModuleSyntax": true, "noEmit": true, "rootDir": "../../.." },
+  "contentMappers": [{ "package": "@genotype-lang/content-mapper" }],
+  "files": ["consumer.ts"]
+}
