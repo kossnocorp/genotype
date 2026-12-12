@@ -19,6 +19,11 @@ impl<'context> GtlRender<'context, TsRenderTypes> for TsRecordKey {
         }
 
         Ok(match self {
+            TsRecordKey::Reference(reference) if context.config.ext == TsImportExt::Genotype => {
+                // A mapper only sees one file. Let TS resolve imported (possibly branded) boolean keys.
+                let key = reference.render(Default::default(), context)?;
+                format!("{key} extends boolean ? `${{boolean}}` : {key}")
+            }
             TsRecordKey::Reference(reference) => reference.render(Default::default(), context)?,
             TsRecordKey::BooleanReference(reference, branded) => {
                 if *branded {

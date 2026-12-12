@@ -20,7 +20,11 @@ impl TsConvertContext {
                 .unwrap_or(path)
                 .source_str()
                 .to_owned();
-            self.naming.format_module_path(&path)
+            if self.source_paths {
+                path
+            } else {
+                self.naming.format_module_path(&path)
+            }
         }
     }
 

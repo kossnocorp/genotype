@@ -1,0 +1,6 @@
+use ./Person/Person
+
+Message: {
+  sender: Person,
+  text: string,
+}

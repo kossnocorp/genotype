@@ -1159,6 +1159,21 @@ dependencies = [
 ]
 
 [[package]]
+name = "genotype_content_mapper"
+version = "0.19.0"
+dependencies = [
+ "genotype_lang_core_tree",
+ "genotype_lang_ts_config",
+ "genotype_lang_ts_tree",
+ "genotype_parser",
+ "genotype_tree",
+ "miette",
+ "serde",
+ "serde-wasm-bindgen",
+ "wasm-bindgen",
+]
+
+[[package]]
 name = "genotype_core"
 version = "0.19.0"
 dependencies = [
@@ -1464,6 +1479,23 @@ dependencies = [
  "tokio-util",
  "toml 0.8.22",
  "tower",
+]
+
+[[package]]
+name = "genotype_macro"
+version = "0.19.0"
+dependencies = [
+ "futures",
+ "genotype_backend",
+ "genotype_lang_core_project",
+ "genotype_lang_rs_project",
+ "genotype_project",
+ "genotype_project_core",
+ "miette",
+ "proc-macro2",
+ "quote",
+ "serde",
+ "syn 2.0.117",
 ]
 
 [[package]]

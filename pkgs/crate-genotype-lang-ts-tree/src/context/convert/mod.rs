@@ -15,6 +15,7 @@ pub struct TsConvertContext {
     doc: Option<TsDoc>,
     dependencies_config: IndexMap<String, String>,
     naming: TsConfigNaming,
+    source_paths: bool,
 }
 
 impl TsConvertContext {
@@ -27,6 +28,7 @@ impl TsConvertContext {
             doc: None,
             dependencies_config: config.common.dependencies.clone(),
             naming: config.lang.naming.clone(),
+            source_paths: config.lang.ext == TsImportExt::Genotype,
         }
     }
 

@@ -1,0 +1,9 @@
+{
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "tsc --noEmit --runExternalCode" },
+  "devDependencies": {
+    "@genotype-lang/content-mapper": "file:..",
+    "typescript": "7.1.1-rc"
+  }
+}

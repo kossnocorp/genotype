@@ -41,6 +41,19 @@ pub trait GtBackend:
         load_all_modules(self, project).await
     }
 
+    /// Loads and checks just the specified roots and their transitive imports.
+    async fn load_modules(
+        &self,
+        project: GtProject,
+        entries: Vec<GtpModulePath>,
+    ) -> Result<GtProject> {
+        let mut project = load_module_entries(self, project, entries).await?;
+        project.resolve_modules()?;
+        project.type_check_modules()?;
+        project.sort_modules();
+        Ok(project)
+    }
+
     async fn create_project_and_load_all_modules(
         &self,
         config_path: Option<&GtpCwdRelativePath>,
@@ -130,13 +143,7 @@ async fn load_all_modules<Backend: GtBackend + ?Sized>(
         project.paths().entry.display()
     );
 
-    let mut project = load_module_entries(backend, project, module_entries).await?;
-
-    project.resolve_modules()?;
-    project.type_check_modules()?;
-    project.sort_modules();
-
-    Ok(project)
+    backend.load_modules(project, module_entries).await
 }
 
 async fn load_module_entries<Backend: GtBackend + ?Sized>(

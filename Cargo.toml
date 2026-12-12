@@ -26,6 +26,8 @@ members = [
   "pkgs/crate-genotype-tree",
   "pkgs/crate-genotype-project",
   "pkgs/crate-genotype-visitor-macro",
+  "pkgs/crate-genotype-macro",
+  "pkgs/crate-genotype-content-mapper",
   "pkgs/crate-genotype-cli",
   "pkgs/crate-genotype-compiler",
   "pkgs/crate-genotype-wasm",
